@@ -28,12 +28,12 @@ def validar(dados):
     if not dados["idade"].isdigit() or not 0 <= int(dados["idade"]) <= 130:
         return "Idade deve ser um número inteiro entre 0 e 130."
 
-    # Aceita (81) 99783-1880, 81997831880, 81 3333-4444 etc.: DDD + 8 ou 9 dígitos
+    # Aceita (11) 91234-5678, 11912345678, 81 3333-4444 etc.: DDD + 8 ou 9 dígitos
     if not re.fullmatch(r"[\d\s()+-]+", dados["telefone"]):
         return "Telefone inválido: use apenas números, espaços, parênteses e hífen."
     digitos = re.sub(r"\D", "", dados["telefone"])
     if len(digitos) not in (10, 11) or digitos[0] == "0":
-        return "Telefone inválido: informe DDD + número, ex.: (81) 99783-1880."
+        return "Telefone inválido: informe DDD + número, ex.: (11) 91234-5678."
     if len(digitos) == 11 and digitos[2] != "9":
         return "Celular inválido: o número com 9 dígitos deve começar com 9."
     dados["telefone"] = f"({digitos[:2]}) {digitos[2:-4]}-{digitos[-4:]}"

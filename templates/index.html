@@ -17,8 +17,8 @@
         <label>Nome <input type="text" name="nome" minlength="2" value="{{ dados.nome if dados }}" required /></label>
         <label>Idade <input type="number" name="idade" min="0" max="130" value="{{ dados.idade if dados }}" required /></label>
         <label>Telefone
-          <input type="tel" name="telefone" placeholder="(81) 99783-1880"
-                 pattern="[\d\s()+\-]{10,16}" title="DDD + número, ex.: (81) 99783-1880"
+          <input type="tel" name="telefone" placeholder="(11) 91234-5678"
+                 pattern="[\d\s()+\-]{10,16}" title="DDD + número, ex.: (11) 91234-5678"
                  value="{{ dados.telefone if dados }}" required />
         </label>
         <label>Endereço <input type="text" name="endereco" minlength="5" value="{{ dados.endereco if dados }}" required /></label>
