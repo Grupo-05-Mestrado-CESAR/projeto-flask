@@ -3,6 +3,17 @@ import pandas as pd
 import os
 import re
 
+"""
+Grupo 05
+Integrantes:
+    - Albert Sevy
+    - Rodrigo Carvalho
+    - Gilson Jesus
+    - Silvio Romero
+    - Lucas Gabriel
+"""
+
+
 app = Flask(__name__)
 
 PASTA_DADOS = os.path.join(app.root_path, "data")
