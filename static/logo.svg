@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 40" role="img" aria-label="curupira">
+  <path d="M29.9 10.1 A14 14 0 1 0 29.9 29.9" fill="none" stroke="#111" stroke-width="7.5"/>
+  <circle cx="28" cy="20" r="3.6" fill="#6d5dfc"/>
+  <text x="46" y="27.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="23" font-weight="700" fill="#111" letter-spacing="-0.3">curupira<tspan fill="#6d5dfc">.</tspan></text>
+</svg>
