@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main>
+      <h1>Cadastro de pessoas</h1>
+
+      {% if salvo %}<p class="msg sucesso">Cadastro salvo com sucesso!</p>{% endif %}
+      {% if erro %}<p class="msg erro">{{ erro }}</p>{% endif %}
+
+      <form action="/salvar" method="post">
+        <label>Nome <input type="text" name="nome" minlength="2" value="{{ dados.nome if dados }}" required /></label>
+        <label>Idade <input type="number" name="idade" min="0" max="130" value="{{ dados.idade if dados }}" required /></label>
+        <label>Telefone
+          <input type="tel" name="telefone" placeholder="(81) 99783-1880"
+                 pattern="[\d\s()+\-]{10,16}" title="DDD + número, ex.: (81) 99783-1880"
+                 value="{{ dados.telefone if dados }}" required />
+        </label>
+        <label>Endereço <input type="text" name="endereco" minlength="5" value="{{ dados.endereco if dados }}" required /></label>
+        <label>Hobby <input type="text" name="hobby" value="{{ dados.hobby if dados }}" required /></label>
+        <button type="submit" class="botao">Salvar</button>
+      </form>
+      <a href="{{ url_for('cadastros') }}" class="botao secundario">Ver cadastros</a>
+    </main>
+  </body>
+</html>

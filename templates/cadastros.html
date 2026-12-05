@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cadastros</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="largo">
+      <h1>Cadastros ({{ registros|length }})</h1>
+
+      {% if registros %}
+      <div class="tabela">
+        <table>
+          <thead>
+            <tr><th>Nome</th><th>Idade</th><th>Telefone</th><th>Endereço</th><th>Hobby</th></tr>
+          </thead>
+          <tbody>
+            {% for r in registros %}
+            <tr><td>{{ r.nome }}</td><td>{{ r.idade }}</td><td>{{ r.telefone }}</td><td>{{ r.endereco }}</td><td>{{ r.hobby }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="vazio">Nenhum cadastro ainda.</p>
+      {% endif %}
+
+      <a href="{{ url_for('index') }}" class="botao">Novo cadastro</a>
+    </main>
+  </body>
+</html>
